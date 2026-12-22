@@ -824,47 +824,47 @@
                 tags: ["ESP32 & MPU6050", "ELRS / CRSF", "CNC Carbon Frame", "Servo Gripper", "Spring Landing Gear"],
                 desc: `
                     <h4 class="font-bold text-2xl text-dark">Ringkasan Proyek (SAFMC 2025)</h4>
-                    <p>Proyek pengembangan wahana udara nirawak <strong>Umar & Sadewa</strong> oleh tim <strong>Cakrawala Skala (CAKSA PENS)</strong> yang berhasil meraih <strong>Juara 2</strong> pada ajang internasional <em>Singapore Amazing Flying Machine Competition (SAFMC) 2025</em>[cite: 8, 9]. Inovasi utama terletak pada penggantian <em>remote control</em> konvensional dengan <strong>Wearable Glove Controller</strong> berbasis sensor gerak serta rekayasa mekanisme pengambil muatan (<em>Payload Retrieval</em>) dan roda pendaratan bersuspensi[cite: 7, 8].</p>
+                    <p>Proyek pengembangan wahana udara nirawak <strong>Umar & Sadewa</strong> oleh tim <strong>Cakrawala Skala (CAKSA PENS)</strong> yang berhasil meraih <strong>Juara 2</strong> pada ajang internasional <em>Singapore Amazing Flying Machine Competition (SAFMC) 2025</em>. Inovasi utama terletak pada penggantian <em>remote control</em> konvensional dengan <strong>Wearable Glove Controller</strong> berbasis sensor gerak serta rekayasa mekanisme pengambil muatan (<em>Payload Retrieval</em>) dan roda pendaratan bersuspensi[cite: 7, 8].</p>
 
                     <h4 class="font-bold text-2xl text-dark mt-8">1. Platform Wahana & Rekayasa Struktur (Aerial Platform)</h4>
-                    <p>Wahana dirancang menggunakan konfigurasi <em>DeadCat Frame Quadcopter</em> (473 × 389 × 162 mm, bobot total 1,6 kg) dari material <strong>3K Plain Matte Carbon Fiber</strong> yang difabrikasi presisi menggunakan metode <em>CNC Milling & Router</em>[cite: 9]. Perhitungan <em>Center of Gravity (CoG)</em> dan manajemen kabel (<em>harnessing</em>) dioptimalkan untuk menjaga kestabilan manuver saat membawa beban[cite: 9, 10]:</p>
+                    <p>Wahana dirancang menggunakan konfigurasi <em>DeadCat Frame Quadcopter</em> (473 × 389 × 162 mm, bobot total 1,6 kg) dari material <strong>3K Plain Matte Carbon Fiber</strong> yang difabrikasi presisi menggunakan metode <em>CNC Milling & Router</em>. Perhitungan <em>Center of Gravity (CoG)</em> dan manajemen kabel (<em>harnessing</em>) dioptimalkan untuk menjaga kestabilan manuver saat membawa beban[cite: 9, 10]:</p>
                     <ul class="list-disc ml-5 space-y-2 mt-3">
-                        <li><strong>Sistem Propulsi & Daya:</strong> Menggunakan <em>Flight Controller</em> FlashHobby F722 (60A ESC Stack), motor <em>Emax Eco II 2807 1300KV</em>, baling-baling 7 inci, dan baterai <em>Ovonic LiPo 6S 3300 mAh</em>[cite: 9, 10].</li>
-                        <li><strong>Sistem Visual & Telemetri:</strong> Dilengkapi dua kamera FPV (<em>Caddx Ratel 2</em> di depan dan <em>Caddx ANT</em> di bawah) dengan <em>Cam Switcher</em> untuk memudahkan proses <em>pick-and-drop</em>, serta penerima <em>Matek Diversity / Radiomaster R4TD ELRS</em>[cite: 9, 10].</li>
+                        <li><strong>Sistem Propulsi & Daya:</strong> Menggunakan <em>Flight Controller</em> FlashHobby F722 (60A ESC Stack), motor <em>Emax Eco II 2807 1300KV</em>, baling-baling 7 inci, dan baterai <em>Ovonic LiPo 6S 3300 mAh</em>.</li>
+                        <li><strong>Sistem Visual & Telemetri:</strong> Dilengkapi dua kamera FPV (<em>Caddx Ratel 2</em> di depan dan <em>Caddx ANT</em> di bawah) dengan <em>Cam Switcher</em> untuk memudahkan proses <em>pick-and-drop</em>, serta penerima <em>Matek Diversity / Radiomaster R4TD ELRS</em>.</li>
                     </ul>
 
                     <figure class="my-8">
                         <img src="images/page-02.jpg" alt="Spesifikasi Platform Umar dan Sadewa" class="w-full rounded-xl shadow-md border border-slate-200 hover:scale-[1.01] transition-transform">
-                        <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 1. Spesifikasi teknis wahana Umar & Sadewa, analisis Center of Gravity (CoG), dan fabrikasi rangka karbon[cite: 9].</figcaption>
+                        <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 1. Spesifikasi teknis wahana Umar & Sadewa, analisis Center of Gravity (CoG), dan fabrikasi rangka karbon.</figcaption>
                     </figure>
 
                     <figure class="my-8">
                         <img src="images/page-03.jpg" alt="Diagram Blok dan Tata Letak Komponen" class="w-full rounded-xl shadow-md border border-slate-200 hover:scale-[1.01] transition-transform">
-                        <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 2. Tata letak avionik, standar manajemen kabel (harnessing), dan diagram blok integrasi sistem[cite: 10].</figcaption>
+                        <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 2. Tata letak avionik, standar manajemen kabel (harnessing), dan diagram blok integrasi sistem.</figcaption>
                     </figure>
 
                     <h4 class="font-bold text-2xl text-dark mt-8">2. Sistem Kendali Wearable Glove (Gesture & Touch)</h4>
-                    <p>Untuk menciptakan kendali terbang yang intuitif dengan lebih dari 12 kanal kontrol, dirancang perangkat kendali berbentuk sarung tangan berbasis mikrokontroler <strong>ESP32</strong> dan modul pemancar <em>Radiomaster Ranger ELRS (1000 mW, 2.4 GHz)</em>[cite: 7, 8]:</p>
+                    <p>Untuk menciptakan kendali terbang yang intuitif dengan lebih dari 12 kanal kontrol, dirancang perangkat kendali berbentuk sarung tangan berbasis mikrokontroler <strong>ESP32</strong> dan modul pemancar <em>Radiomaster Ranger ELRS (1000 mW, 2.4 GHz)</em>:</p>
                     <ul class="list-disc ml-5 space-y-2 mt-3">
-                        <li><strong>Kontrol Orientasi IMU:</strong> Menggunakan sensor <strong>MPU6050</strong> (akselerometer & giroskop) yang dikalibrasi dengan <em>filter & deadzone</em> untuk memetakan gerakan tangan (<em>Roll, Pitch, Throttle, Yaw</em>) secara responsif[cite: 7, 10].</li>
-                        <li><strong>Kontrol Fungsi Berbasis Sentuhan:</strong> Menggunakan sakelar sentuh berbahan <em>Copper Foil</em> pada jari untuk mengeksekusi <em>Arming/Disarming</em>, perpindahan kamera, pengaktifan <em>Payload Mechanism</em>, <em>trimming</em> servo, hingga perpindahan unit drone[cite: 7].</li>
+                        <li><strong>Kontrol Orientasi IMU:</strong> Menggunakan sensor <strong>MPU6050</strong> (akselerometer & giroskop) yang dikalibrasi dengan <em>filter & deadzone</em> untuk memetakan gerakan tangan (<em>Roll, Pitch, Throttle, Yaw</em>) secara responsif.</li>
+                        <li><strong>Kontrol Fungsi Berbasis Sentuhan:</strong> Menggunakan sakelar sentuh berbahan <em>Copper Foil</em> pada jari untuk mengeksekusi <em>Arming/Disarming</em>, perpindahan kamera, pengaktifan <em>Payload Mechanism</em>, <em>trimming</em> servo, hingga perpindahan unit drone.</li>
                     </ul>
 
                     <figure class="my-8">
                         <img src="images/page-04.jpg" alt="Desain Wearable Device dan Arsitektur Firmware" class="w-full rounded-xl shadow-md border border-slate-200 hover:scale-[1.01] transition-transform">
-                        <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 3. Desain perangkat keras Wearable Glove Controller dan diagram alir pemrosesan data multi-tasking ESP32[cite: 7].</figcaption>
+                        <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 3. Desain perangkat keras Wearable Glove Controller dan diagram alir pemrosesan data multi-tasking ESP32.</figcaption>
                     </figure>
 
                     <h4 class="font-bold text-2xl text-dark mt-8">3. Mekanisme ARM Gripper & Landing Gear Bersuspensi</h4>
-                    <p>Sistem mekanik bawah wahana melalui tiga iterasi pengembangan (<em>Gripper Mechanism V1 hingga V3</em>) untuk memastikan keandalan operasi di lapangan[cite: 8]:</p>
+                    <p>Sistem mekanik bawah wahana melalui tiga iterasi pengembangan (<em>Gripper Mechanism V1 hingga V3</em>) untuk memastikan keandalan operasi di lapangan:</p>
                     <ul class="list-disc ml-5 space-y-2 mt-3">
-                        <li><strong>Payload Retrieval (ARM Gripper):</strong> Mekanisme penjepit terpusat yang digerakkan oleh aktuator servo dengan lapisan <em>anti-slip</em> agar muatan terkunci kuat selama manuver udara[cite: 8].</li>
-                        <li><strong>Suspension Landing Gear:</strong> Kaki pendaratan berbahan tabung <em>Carbon Fiber</em> yang dilengkapi <em>Coil Spring</em> (pegas) dan <em>Landing Pads</em> untuk meredam tumbukan saat mendarat maupun ketika mengambil muatan dari permukaan[cite: 8].</li>
+                        <li><strong>Payload Retrieval (ARM Gripper):</strong> Mekanisme penjepit terpusat yang digerakkan oleh aktuator servo dengan lapisan <em>anti-slip</em> agar muatan terkunci kuat selama manuver udara.</li>
+                        <li><strong>Suspension Landing Gear:</strong> Kaki pendaratan berbahan tabung <em>Carbon Fiber</em> yang dilengkapi <em>Coil Spring</em> (pegas) dan <em>Landing Pads</em> untuk meredam tumbukan saat mendarat maupun ketika mengambil muatan dari permukaan.</li>
                     </ul>
 
                     <figure class="my-8">
                         <img src="images/page-05.jpg" alt="Mekanisme Gripper, Landing Gear, dan Iterasi Pengembangan" class="w-full rounded-xl shadow-md border border-slate-200 hover:scale-[1.01] transition-transform">
-                        <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 4. Detail konstruksi ARM Gripper, kaki pendaratan bersuspensi pegas, serta linimasa iterasi prototipe[cite: 8].</figcaption>
+                        <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 4. Detail konstruksi ARM Gripper, kaki pendaratan bersuspensi pegas, serta linimasa iterasi prototipe.</figcaption>
                     </figure>
                 `
             }
