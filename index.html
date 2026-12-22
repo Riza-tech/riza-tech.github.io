@@ -286,21 +286,21 @@
                     </div>
                 </div>
 
-                <!-- Project 3: SAFMC UAV (Sweetener) -->
+               <!-- Project 6: SAFMC UAV -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col group">
                     <div class="overflow-hidden h-56 relative">
-                        <img src="https://placehold.co/600x400/334155/ffffff?text=UAV+Mechanisms" alt="CAKSA UAV" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <img src="images/Slide1.jpg" alt="CAKSA UAV SAFMC 2026" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute top-4 right-4 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-full shadow">🏆 SAFMC Award</div>
                     </div>
                     <div class="p-8 flex-grow flex flex-col">
-                        <h3 class="text-2xl font-bold text-dark mb-3 leading-tight">UAV Mechanism & Integration</h3>
+                        <h3 class="text-2xl font-bold text-dark mb-3 leading-tight">UAV Mechanism & Man-Machine Integration</h3>
                         <p class="text-slate-600 mb-6 flex-grow">
-                            <i class="text-sm">(Proyek Pelengkap)</i> Pengembangan mekanik UAV dan gripper otonom. Melatih kepekaan integrasi mekanik-elektrik dan hardware troubleshooting.
+                            Integrasi sistem <i>Payload Reloader</i> modular, mekanisme <i>drop & retrieval</i> UAV, serta antarmuka kendali <i>hands-free</i> berbasis <b>Voice Command</b> dan <b>Pedal Switch</b> (ESP32 & ELRS) untuk kategori Man-Machine SAFMC 2026.
                         </p>
                         <div class="flex flex-wrap gap-2 mb-6">
-                            <span class="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-md text-xs font-bold">PLC</span>
+                            <span class="px-3 py-1 bg-emerald-100 text-emerald-800 rounded-md text-xs font-bold">Embedded Control</span>
+                            <span class="px-3 py-1 bg-sky-100 text-sky-800 rounded-md text-xs font-bold">ESP32 & ELRS</span>
                             <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-md text-xs font-bold">Mechanical Design</span>
-                            <span class="px-3 py-1 bg-slate-100 text-slate-700 rounded-md text-xs font-bold">Hardware Integ.</span>
                         </div>
                         <!-- Tombol Pemicu Modal Detail -->
                         <div class="mt-auto pt-4 border-t border-slate-100">
@@ -747,19 +747,50 @@
                 `
             },
             uav: {
-                title: "Inovasi Mekanik UAV & Gripper",
-                subtitle: "SAFMC 2025 & 2026 Singapore - CAKSA Team",
-                img: "https://placehold.co/1200x600/334155/ffffff?text=FOTO+DRONE+UAV",
-                tags: ["Autodesk Inventor", "3D Printing (DFM)", "Mechanical Assembly", "Weight Optimization"],
+                title: "UAV Payload Mechanism & Man-Machine Control System",
+                subtitle: "Cakrawala Skala (D1005) — SAFMC 2026 Singapore (CAKSA Team)",
+                video: "videos/mechanism_video.mp4",
+                img: "images/Slide1.jpg",
+                tags: ["ESP32-C3 & ESP32", "ELRS Telemetry", "Voice Command", "Modular Mechanism", "CAD & Laser Cutting"],
                 desc: `
-                    <h4 class="font-bold text-2xl text-dark">Peran R&D</h4>
-                    <p>Terlibat penuh dalam riset mekanik dan fabrikasi <em>drone</em> untuk kompetisi SAFMC di Singapura. Peran difokuskan pada rekayasa kekuatan mekanik untuk menciptakan wahana yang ringan namun tahan benturan.</p>
-                    <h4 class="font-bold text-2xl text-dark mt-8">Inovasi Rekayasa</h4>
+                    <h4 class="font-bold text-2xl text-dark">Ringkasan Sistem (Man-Machine Category)</h4>
+                    <p>Dikembangkan oleh tim <strong>Cakrawala Skala (CAKSA PENS)</strong> untuk kompetisi internasional <em>Singapore Amazing Flying Machine Competition (SAFMC) 2026</em> kategori D1 (Man-Machine). Proyek ini menggabungkan rekayasa mekanisme pembawa dan pengambil muatan (<em>Payload Reloader & Retrieval</em>) dengan sistem kendali <em>hands-free</em> berbasis perintah suara (<em>Voice Command</em>) dan <em>Pedal Switch</em> melalui protokol komunikasi <strong>ExpressLRS (ELRS)</strong>.</p>
+
+                    <figure class="my-8">
+                        <img src="images/Slide1.jpg" alt="Overview Cakrawala Skala SAFMC 2026" class="w-full rounded-xl shadow-md border border-slate-200 hover:scale-[1.01] transition-transform">
+                        <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 1. Tim Cakrawala Skala (D1005) dan arsitektur umum sistem Man-Machine SAFMC 2026.</figcaption>
+                    </figure>
+
+                    <h4 class="font-bold text-2xl text-dark mt-8">1. Platform Wahana Udara (Aerial Platform)</h4>
+                    <p>Wahana menggunakan konfigurasi <em>DeadCat Frame Quadcopter</em> (488 × 405 × 205 mm) berbahan <em>3K Carbon Fiber</em>, <em>EasyABS</em>, dan <em>TPU</em> dengan total gaya dorong (<em>thrust</em>) mencapai 11,36 kg (motor EMAX ECO II 2807 1300KV & baterai LiPo 6S). Selain kontrol penerbangan (Sequre H743 V2), wahana dilengkapi mikrokontroler tambahan <strong>ESP32-C3 Super Mini</strong> untuk mengeksekusi servo mekanisme pelepas muatan (<em>dropping mechanism</em>) dan indikator LED status.</p>
+
+                    <figure class="my-8">
+                        <img src="images/Slide2.jpg" alt="Spesifikasi dan Diagram Blok Aerial Platform" class="w-full rounded-xl shadow-md border border-slate-200 hover:scale-[1.01] transition-transform">
+                        <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 2. Spesifikasi hardware, konfigurasi Center of Gravity (CoG), dan diagram blok sistem drone.</figcaption>
+                    </figure>
+
+                    <h4 class="font-bold text-2xl text-dark mt-8">2. Mekanisme Muatan (Payload Reloader & Retrieval)</h4>
                     <ul class="list-disc ml-5 space-y-3">
-                        <li><strong>Desain Gripper:</strong> Mendesain mekanisme payload gripper otonom menggunakan Autodesk Inventor.</li>
-                        <li><strong>Optimasi Bobot:</strong> Perancangan berbasis DFM untuk komponen cetak 3D.</li>
-                        <li><strong>Pit-Stop Maintenance:</strong> Melakukan perbaikan cepat antar-ronde penerbangan di bawah tekanan kompetisi internasional.</li>
+                        <li><strong>Circular Payload Reloader System:</strong> Stasiun pengisian ulang muatan melingkar berdiameter 1.700 mm (bobot 9 kg) yang dirancang modular menjadi 6 bagian ringkas menggunakan material <em>Acrylic 3 mm</em> (fabrikasi <em>Laser Cutting</em>) agar mudah dibongkar-pasang. Dikendalikan oleh <strong>ESP32-C3 Super Mini</strong>, sensor <em>Limit Switch</em>, penerima <em>Matek R24-D ELRS</em>, motor DC, serta servo torsi tinggi <em>MG996R</em>.</li>
+                        <li><strong>Payload Retrieval Mechanism:</strong> Mekanisme kait terintegrasi pada bagian bawah rangka wahana untuk mengambil dan mengangkut muatan secara presisi selama misi berlangsung.</li>
                     </ul>
+
+                    <figure class="my-8">
+                        <img src="images/Slide3.jpg" alt="Payload Reloader dan Retrieval Mechanism" class="w-full rounded-xl shadow-md border border-slate-200 hover:scale-[1.01] transition-transform">
+                        <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 3. Desain mekanisme Payload Reloader modular, sistem Retrieval, dan diagram blok kontroler.</figcaption>
+                    </figure>
+
+                    <h4 class="font-bold text-2xl text-dark mt-8">3. Sistem Kendali Hands-Free (Voice Command & Pedal Switch)</h4>
+                    <p>Untuk memudahkan pilot mengoperasikan fungsi mekanik tanpa melepas kendali <em>remote</em> utama, dirancang kotak kontroler berbasis <strong>ESP32-DEVKITC-32D</strong> dengan layar status OLED 0.96 inci yang mengirimkan sinyal PPM ke pemancar (<em>Transmitter</em>). Sistem mendukung dua metode input paralel:</p>
+                    <ul class="list-disc ml-5 space-y-3 mt-3">
+                        <li><strong>Voice Command Processing:</strong> Menggunakan mikrofon <em>Dynamic Cardioid</em> dan <em>USB Soundcard</em> yang diproses oleh komputer lalu diteruskan via UART (FTDI) ke ESP32 untuk mengeksekusi 8 perintah spesifik (seperti pelepasan muatan sisi depan/belakang, rotasi drone di atas <em>reloader</em>, hingga perpindahan kamera dan unit drone).</li>
+                        <li><strong>Pedal Switch Redundancy:</strong> Sakelar kaki (kiri & kanan) dengan pola kombinasi klik (1x, 2x, hingga 3x klik) sebagai kontrol taktil cepat yang memiliki pemetaan fungsi identik dengan perintah suara.</li>
+                    </ul>
+
+                    <figure class="my-8">
+                        <img src="images/Slide4.jpg" alt="Sistem Kontrol Voice Command dan Pedal Switch" class="w-full rounded-xl shadow-md border border-slate-200 hover:scale-[1.01] transition-transform">
+                        <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 4. Arsitektur sistem kendali Man-Machine, daftar instruksi Voice Command, dan pemetaan Pedal Switch.</figcaption>
+                    </figure>
                 `
             }
         };
