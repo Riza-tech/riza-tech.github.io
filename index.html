@@ -7,6 +7,8 @@
     
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Library html2pdf.js untuk generate PDF otomatis -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     
     <script>
         tailwind.config = {
@@ -42,11 +44,6 @@
         </div>
     </nav>
 
-    <!-- ... existing code ... -->
-    <nav class="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-50 transition-all duration-300">
-        <!-- ... navigation menu ... -->
-    </nav>
-
     <section id="beranda" class="pt-32 pb-20 md:pt-40 md:pb-28 bg-gradient-to-b from-white to-light overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-8">
@@ -65,11 +62,14 @@
                     <p class="text-lg text-slate-600 mb-10 leading-relaxed max-w-2xl mx-auto lg:mx-0">
                         Fokus membangun sistem otomasi industri yang efisien, handal, dan siap produksi. Memiliki spesialisasi dalam pemrograman PLC, desain HMI, dan integrasi sistem elektro-pneumatik.
                     </p>
-                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
-                        <a href="#portfolio" class="bg-emerald-600 text-white px-8 py-4 rounded-xl font-semibold hover:bg-emerald-700 hover:-translate-y-1 transition-all shadow-lg hover:shadow-emerald-500/30 flex items-center justify-center gap-2">
+                    <div class="flex flex-col sm:flex-row flex-wrap justify-center lg:justify-start gap-4">
+                        <a href="#portfolio" class="bg-emerald-600 text-white px-7 py-4 rounded-xl font-semibold hover:bg-emerald-700 hover:-translate-y-1 transition-all shadow-lg hover:shadow-emerald-500/30 flex items-center justify-center gap-2">
                             <i class="fa-solid fa-gears"></i> Lihat Proyek
                         </a>
-                        <a href="#kontak" class="bg-white border-2 border-slate-200 text-slate-700 px-8 py-4 rounded-xl font-semibold hover:border-emerald-600 hover:text-emerald-700 transition-all flex items-center justify-center gap-2">
+                        <button id="btn-download-pdf" onclick="downloadPDF()" class="bg-slate-800 text-white px-7 py-4 rounded-xl font-semibold hover:bg-dark hover:-translate-y-1 transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-file-pdf"></i> <span>Download Ringkasan (PDF)</span>
+                        </button>
+                        <a href="#kontak" class="bg-white border-2 border-slate-200 text-slate-700 px-7 py-4 rounded-xl font-semibold hover:border-emerald-600 hover:text-emerald-700 transition-all flex items-center justify-center gap-2">
                             <i class="fa-regular fa-envelope"></i> Hubungi Saya
                         </a>
                     </div>
@@ -263,6 +263,7 @@
                         </div>
                     </div>
                 </div>
+
                 <!-- Project 5: HMI Design Gallery -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col group">
                     <div class="overflow-hidden h-56 relative">
@@ -286,7 +287,7 @@
                     </div>
                 </div>
 
-               <!-- Project 6: SAFMC UAV -->
+                <!-- Project 6: SAFMC UAV -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col group">
                     <div class="overflow-hidden h-56 relative">
                         <img src="images/Slide1.PNG" alt="CAKSA UAV SAFMC 2026" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
@@ -310,6 +311,7 @@
                         </div>
                     </div>
                 </div>
+
                 <!-- Project 7: SAFMC 2025 UAV -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col group">
                     <div class="overflow-hidden h-56 relative bg-slate-900">
@@ -405,7 +407,6 @@
                     </button>
                 </div>
 
-
             </div>
             
             <!-- Education section -->
@@ -422,7 +423,7 @@
                         2024 - 2028
                     </div>
                 </div>
-                <div class="md:flex justify-between items-center">
+                <div class="md:flex justify-between items-center mt-4 pt-4 border-t border-slate-200/70">
                     <div>
                         <h4 class="font-bold text-xl text-dark">Sekolah Menengah Kejuruan Negeri 3 Wonosari (SMK)</h4>
                         <p class="text-slate-600 text-lg">Teknik Mekatronika</p>
@@ -458,14 +459,211 @@
             </div>
         </div>
     </section>
-<!-- MODAL: Halaman Detail Proyek Virtual -->
+
+    <!-- =====================================================================
+         TEMPLATE RINGKASAN PDF KHUSUS REKRUTER (A4 PORTRAIT - TERSEMBUNYI DI WEB)
+         ===================================================================== -->
+    <div id="pdf-summary-template" class="hidden bg-white text-slate-800 font-sans" style="width: 190mm; margin: 0 auto;">
+        
+        <!-- HALAMAN 1: PROFIL, KEAHLIAN, PENGALAMAN & PENDIDIKAN -->
+        <div style="padding: 4mm 2mm;">
+            <!-- Header Dokumen -->
+            <div style="border-bottom: 3px solid #1d4ed8; padding-bottom: 14px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: flex-end;">
+                <div>
+                    <span style="background: #ecfdf5; color: #047857; font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1px solid #a7f3d0; text-transform: uppercase; letter-spacing: 0.5px;">Portfolio &amp; Curriculum Vitae Summary</span>
+                    <h1 style="font-size: 26px; font-weight: 800; color: #0f172a; margin: 6px 0 2px 0; line-height: 1.15;">Riza Zaki Affifuddin</h1>
+                    <p style="font-size: 14px; font-weight: 600; color: #1d4ed8; margin: 0;">PLC Programmer &amp; Industrial System Integrator</p>
+                </div>
+                <div style="text-align: right; font-size: 11px; color: #334155; line-height: 1.6;">
+                    <div><strong>Email:</strong> rizazaki54@gmail.com</div>
+                    <div><strong>LinkedIn:</strong> linkedin.com/in/riza-zaki-affifuddin-73909a331</div>
+                    <div><strong>Web Portfolio:</strong> riza-tech.github.io</div>
+                    <div><strong>Lokasi:</strong> Surabaya, Jawa Timur, Indonesia</div>
+                </div>
+            </div>
+
+            <!-- Ringkasan Profesional -->
+            <div style="margin-bottom: 16px;">
+                <h2 style="font-size: 13px; font-weight: 800; color: #0f172a; text-transform: uppercase; letter-spacing: 0.6px; border-left: 4px solid #1d4ed8; padding-left: 8px; margin-bottom: 6px;">Ringkasan Profesional</h2>
+                <p style="font-size: 11.5px; color: #334155; line-height: 1.55; margin: 0;">
+                    Mahasiswa S1 Terapan Teknik Mekatronika (PENS) dengan spesialisasi pada <strong>Otomasi Industri, Pemrograman PLC &amp; HMI, serta Integrasi Sistem Elektro-Pneumatik</strong>. Berpengalaman sebagai <em>Technical Assistant</em> di <strong>Festo Indonesia (Divisi Didactic)</strong> dan peraih <strong>Juara 2 Nasional</strong> kompetisi PLC &amp; HMI (Omron &amp; Schneider Electric). Memiliki kemampuan lintas disiplin (<em>control logic, embedded IoT,</em> dan desain mekanik 3D) yang teruji di ajang internasional <strong>SAFMC Singapura</strong>.
+                </p>
+            </div>
+
+            <!-- Keahlian Teknis (Grid 3 Kolom) -->
+            <div style="margin-bottom: 18px;">
+                <h2 style="font-size: 13px; font-weight: 800; color: #0f172a; text-transform: uppercase; letter-spacing: 0.6px; border-left: 4px solid #1d4ed8; padding-left: 8px; margin-bottom: 8px;">Keahlian Teknis Utama</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px;">
+                        <div style="font-size: 11px; font-weight: 700; color: #047857; margin-bottom: 4px;">Industrial Automation</div>
+                        <p style="font-size: 10.5px; color: #334155; line-height: 1.45; margin: 0;">PLC (Siemens S7-1200/1500, Omron, Schneider, Mitsubishi), Ladder Logic, HMI &amp; WebUX SCADA, Electro-Pneumatics (Festo MPS), Factory IO.</p>
+                    </div>
+                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px;">
+                        <div style="font-size: 11px; font-weight: 700; color: #0369a1; margin-bottom: 4px;">Embedded &amp; Electronics</div>
+                        <p style="font-size: 10.5px; color: #334155; line-height: 1.45; margin: 0;">ESP32 / Arduino, Industrial Sensor Fusion (Inductive, Fiber Optic, Retro-reflective, Vision), Electrical Panel Wiring &amp; Troubleshooting.</p>
+                    </div>
+                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px;">
+                        <div style="font-size: 11px; font-weight: 700; color: #334155; margin-bottom: 4px;">Mechanical &amp; CAD</div>
+                        <p style="font-size: 10.5px; color: #334155; line-height: 1.45; margin: 0;">Autodesk Inventor, Fusion 360, Design for Manufacturing (DFM), 3D Printing, Laser Cutting, UAV Payload &amp; Gripper Mechanisms.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pengalaman & Pencapaian -->
+            <div style="margin-bottom: 18px;">
+                <h2 style="font-size: 13px; font-weight: 800; color: #0f172a; text-transform: uppercase; letter-spacing: 0.6px; border-left: 4px solid #1d4ed8; padding-left: 8px; margin-bottom: 8px;">Pengalaman Profesional &amp; Kompetisi</h2>
+                
+                <div style="margin-bottom: 10px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 12px;">
+                        <strong style="color: #0f172a;">Technical Assistant – Didactic Division | Festo Indonesia (Tangerang)</strong>
+                        <span style="color: #047857; font-weight: 700; font-size: 11px;">Des 2023 – Apr 2024</span>
+                    </div>
+                    <ul style="font-size: 10.8px; color: #334155; margin: 3px 0 0 16px; line-height: 1.45; list-style-type: disc;">
+                        <li>Mendukung penyampaian pelatihan otomasi industri (PLC, pneumatik, dan elektro-pneumatik) untuk klien korporat &amp; institusi.</li>
+                        <li>Mengelola kesiapan operasional dan melakukan <em>troubleshooting</em> perangkat <em>Modular Production System (MPS)</em> standar industri.</li>
+                    </ul>
+                </div>
+
+                <div style="margin-bottom: 10px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 12px;">
+                        <strong style="color: #0f172a;">PLC &amp; HMI Programmer (Competitor) | Kejuaraan Nasional (Polinema &amp; ATMI Surakarta)</strong>
+                        <span style="color: #047857; font-weight: 700; font-size: 11px;">2025</span>
+                    </div>
+                    <ul style="font-size: 10.8px; color: #334155; margin: 3px 0 0 16px; line-height: 1.45; list-style-type: disc;">
+                        <li>Meraih <strong>Juara 2 Nasional</strong> pada kompetisi pemrograman PLC (Omron &amp; Schneider Electric) dan desain antarmuka HMI <em>real-time</em>.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div style="display: flex; justify-content: space-between; font-size: 12px;">
+                        <strong style="color: #0f172a;">Mechanical R&amp;D &amp; Pit Crew | Tim CAKSA – SAFMC (Singapore)</strong>
+                        <span style="color: #475569; font-weight: 700; font-size: 11px;">2024 – Sekarang</span>
+                    </div>
+                    <ul style="font-size: 10.8px; color: #334155; margin: 3px 0 0 16px; line-height: 1.45; list-style-type: disc;">
+                        <li>Meraih <strong>Juara 2 (SAFMC 2025)</strong> dan <strong>Judge's Commendation Award (SAFMC 2026)</strong> atas inovasi mekanisme pengambil muatan dan sistem kendali <em>Man-Machine</em>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Riwayat Pendidikan -->
+            <div>
+                <h2 style="font-size: 13px; font-weight: 800; color: #0f172a; text-transform: uppercase; letter-spacing: 0.6px; border-left: 4px solid #1d4ed8; padding-left: 8px; margin-bottom: 8px;">Riwayat Pendidikan</h2>
+                <div style="display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 4px;">
+                    <div><strong>Politeknik Elektronika Negeri Surabaya (PENS)</strong> — S1 Terapan Teknik Mekatronika</div>
+                    <span style="color: #1d4ed8; font-weight: 700;">2024 – 2028</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 11.5px;">
+                    <div><strong>SMK Negeri 3 Wonosari</strong> — Teknik Mekatronika</div>
+                    <span style="color: #1d4ed8; font-weight: 700;">2020 – 2024</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PEMISAH HALAMAN PDF (PAGE BREAK) -->
+        <div class="html2pdf__page-break"></div>
+
+        <!-- HALAMAN 2: RINGKASAN PROYEK UNGGULAN -->
+        <div style="padding: 4mm 2mm;">
+            <div style="border-bottom: 2px solid #cbd5e1; padding-bottom: 8px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="font-size: 15px; font-weight: 800; color: #0f172a; margin: 0;">RINGKASAN PROYEK REKAYASA &amp; OTOMASI</h2>
+                <span style="font-size: 10.5px; color: #64748b;">Riza Zaki Affifuddin — riza-tech.github.io</span>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <!-- Item Proyek 1 -->
+                <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; background: #ffffff;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px;">
+                        <strong style="font-size: 12px; color: #0f172a;">1. Water Filing + Pick and Place Controlled using Web Browser</strong>
+                        <span style="background: #fef08a; color: #854d0e; font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px;">2nd Place National</span>
+                    </div>
+                    <p style="font-size: 10.5px; color: #334155; margin: 0 0 4px 0; line-height: 1.4;">
+                        Integrasi stasiun Festo MPS (<em>Water Supply &amp; Pick-and-Place</em>) berbasis <strong>PLC Siemens S7-1200</strong> (TIA Portal V16) dengan pemrosesan sensor tekanan analog (<code>NORM_X</code>/<code>SCALE_X</code>) serta pemantauan dan kontrol jarak jauh menggunakan <strong>WinCC WebUX</strong>.
+                    </p>
+                    <div style="font-size: 9.5px; color: #047857; font-weight: 700;">Tech: Siemens S7-1200 • TIA Portal • WinCC WebUX • Festo MPS • Ladder Logic</div>
+                </div>
+
+                <!-- Item Proyek 2 -->
+                <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; background: #ffffff;">
+                    <div style="margin-bottom: 3px;">
+                        <strong style="font-size: 12px; color: #0f172a;">2. Object Flipper with Pneumatic Arm (MPS Custom Swivel Rotary)</strong>
+                    </div>
+                    <p style="font-size: 10.5px; color: #334155; margin: 0 0 4px 0; line-height: 1.4;">
+                        Sistem penyortiran material (logam/non-logam) dan deteksi orientasi benda (normal/terbalik) menggunakan sensor <em>Inductive</em> dan <em>Retro-reflective</em> pada <strong>PLC Siemens S7-1500</strong> dan HMI TP700 Comfort, dengan lengan putar pneumatik 180° (100% akurasi pengujian).
+                    </p>
+                    <div style="font-size: 9.5px; color: #047857; font-weight: 700;">Tech: Siemens S7-1500 • HMI TP700 Comfort • Swivel Rotary Pneumatic • State Machine</div>
+                </div>
+
+                <!-- Item Proyek 3 -->
+                <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; background: #ffffff;">
+                    <div style="margin-bottom: 3px;">
+                        <strong style="font-size: 12px; color: #0f172a;">3. Sorting Station with Animation for Expo (Web-HMI &amp; Smart TV)</strong>
+                    </div>
+                    <p style="font-size: 10.5px; color: #334155; margin: 0 0 4px 0; line-height: 1.4;">
+                        Klasifikasi tiga jenis benda (<em>Metal, Bright Non-Metal, Dark Non-Metal</em>) melalui fusi pembacaan sensor <em>Fiber Optic</em> dan <em>Inductive</em>, terhubung ke antarmuka Web-HMI interaktif dengan animasi pergerakan <em>workpiece</em> sinkron di Smart TV layar sentuh.
+                    </p>
+                    <div style="font-size: 9.5px; color: #047857; font-weight: 700;">Tech: PLC • Fiber Optic &amp; Inductive Sensor Fusion • Web Server HMI • Real-time Animation</div>
+                </div>
+
+                <!-- Item Proyek 4 -->
+                <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; background: #ffffff;">
+                    <div style="margin-bottom: 3px;">
+                        <strong style="font-size: 12px; color: #0f172a;">4. Automated Assembly System — Digital Twin (Factory IO)</strong>
+                    </div>
+                    <p style="font-size: 10.5px; color: #334155; margin: 0 0 4px 0; line-height: 1.4;">
+                        Simulasi lini perakitan otomatis dua konveyor dengan seleksi warna berbasis <em>Vision Sensor</em> dan robot pneumatik 2-Axis. Menerapkan hierarki program industri (<em>Main Routine</em> untuk E-Stop/Safety Interlock dan <em>Auto Sequence</em> SFC).
+                    </p>
+                    <div style="font-size: 9.5px; color: #047857; font-weight: 700;">Tech: Factory IO • PLC Safety Interlock • Vision Sensor • Sequential Function Chart</div>
+                </div>
+
+                <!-- Item Proyek 5 -->
+                <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; background: #ffffff;">
+                    <div style="margin-bottom: 3px;">
+                        <strong style="font-size: 12px; color: #0f172a;">5. Industrial HMI &amp; SCADA Interface Design Gallery</strong>
+                    </div>
+                    <p style="font-size: 10.5px; color: #334155; margin: 0 0 4px 0; line-height: 1.4;">
+                        Perancangan 10+ antarmuka operator industri untuk kontrol proses dan manufaktur, meliputi <em>Silo Material Transfer, Fluid Tank Mixing, AHU Control Room, PID Temperature Control, Robotic Depalletizer &amp; AGV,</em> serta <em>Quality Control NG Sorting</em>.
+                    </p>
+                    <div style="font-size: 9.5px; color: #047857; font-weight: 700;">Tech: HMI/SCADA GUI Design • Process Visualization • Alarm &amp; Actuator Diagnostics</div>
+                </div>
+
+                <!-- Item Proyek 6 -->
+                <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; background: #ffffff;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px;">
+                        <strong style="font-size: 12px; color: #0f172a;">6. UAV Payload Mechanism &amp; Man-Machine Control (SAFMC 2026)</strong>
+                        <span style="background: #fef08a; color: #854d0e; font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px;">SAFMC Award</span>
+                    </div>
+                    <p style="font-size: 10.5px; color: #334155; margin: 0 0 4px 0; line-height: 1.4;">
+                        Stasiun <em>Payload Reloader</em> melingkar modular (Ø 1.700 mm, 6 segmen akrilik <em>laser-cut</em>) serta sistem kendali <em>hands-free</em> berbasis <strong>Voice Command</strong> (8 perintah suara) dan <strong>Pedal Switch</strong> menggunakan <strong>ESP32</strong> dan telemetri <strong>ExpressLRS</strong>.
+                    </p>
+                    <div style="font-size: 9.5px; color: #047857; font-weight: 700;">Tech: ESP32 &amp; ESP32-C3 • ELRS Telemetry • Voice Command • Modular Mechanical Design</div>
+                </div>
+
+                <!-- Item Proyek 7 -->
+                <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; background: #ffffff;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px;">
+                        <strong style="font-size: 12px; color: #0f172a;">7. Wearable Gesture-Controlled UAV &amp; Gripper System (SAFMC 2025)</strong>
+                        <span style="background: #fef08a; color: #854d0e; font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px;">2nd Place SAFMC 2025</span>
+                    </div>
+                    <p style="font-size: 10.5px; color: #334155; margin: 0 0 4px 0; line-height: 1.4;">
+                        Wahana <em>DeadCat Quadcopter</em> karbon CNC dengan kendali sarung tangan 12+ kanal berbasis sensor <strong>IMU MPU6050</strong> (ESP32 &amp; ELRS), mekanisme <em>ARM Gripper</em> bermotor servo, serta kaki pendaratan bersuspensi pegas.
+                    </p>
+                    <div style="font-size: 9.5px; color: #047857; font-weight: 700;">Tech: ESP32 &amp; MPU6050 IMU • ELRS/CRSF • CNC Carbon Frame • Servo Gripper</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 14px; text-align: center; font-size: 10px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 8px;">
+                Video demonstrasi proyek, diagram alir PLC, dan dokumentasi sertifikat lengkap tersedia di <strong>https://riza-tech.github.io</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Halaman Detail Proyek Virtual -->
     <div id="projectModal" class="fixed inset-0 z-[100] bg-light hidden overflow-y-auto opacity-0 transition-opacity duration-300">
         <button onclick="closeProject()" class="fixed top-4 right-4 md:top-8 md:right-8 z-[110] bg-white text-slate-800 hover:text-red-500 hover:bg-red-50 w-12 h-12 flex items-center justify-center rounded-full shadow-lg border border-slate-200 transition-all cursor-pointer">
             <i class="fa-solid fa-xmark text-2xl"></i>
         </button>
         
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-            <!-- INI BAGIAN YANG KURANG: Tag Video -->
             <video id="pm-video" src="" class="w-full h-auto max-h-[70vh] md:max-h-[500px] object-contain bg-slate-900 rounded-2xl shadow-lg mb-8 border-none hidden" controls></video>
             <img id="pm-img" src="" class="w-full h-64 md:h-[400px] object-cover rounded-2xl shadow-md mb-8 border border-slate-200" alt="Project Detail">
             <h2 id="pm-title" class="text-3xl md:text-5xl font-extrabold text-dark mb-4 tracking-tight"></h2>
@@ -500,7 +698,7 @@
     </div>
 
     <script>
-        // DATA DETAIL PROYEK (Nanti edit link foto dan teks deskripsinya di sini)
+        // DATA DETAIL PROYEK
         const projectData = {
             plc: {
                 title: "Water Filing + Pick and Place Controlled using Web Browser",
@@ -512,18 +710,16 @@
                     <h4 class="font-bold text-2xl text-dark">Latar Belakang & Tujuan Proyek</h4>
                     <p>Proyek ini merupakan integrasi antara <strong>Module Water Supply</strong> dan <strong>Module Pick and Place</strong> menjadi sebuah sistem MPS (Modular Production System) yang terpadu. Sistem ini dikontrol menggunakan <strong>PLC Siemens S7-1200</strong> dan antarmuka HMI-nya dapat diakses secara nirkabel melalui Web Browser menggunakan <strong>WebUX WinCC Professional</strong>.</p>
                     
-                    <!-- FOTO DOKUMENTASI 1: BENTUK FISIK (Ganti link src dengan foto mesin) -->
                     <figure class="my-8">
                         <img src="images/water_main.jpg" alt="Fisik Mesin" class="w-full rounded-xl shadow-md border border-slate-200 hover:scale-[1.01] transition-transform">
                         <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 1. Fisik penggabungan module MPS Festo (Water Supply & Pick Place).</figcaption>
                     </figure>
                    
-                    <!-- FOTO DOKUMENTASI 2: MODULE WATER (Ganti link src dengan foto mesin) -->
                     <figure class="my-8">
                         <img src="images/water_module.jpg" alt="Module Water Filling" class="w-full rounded-xl shadow-md border border-slate-200 hover:scale-[1.01] transition-transform">
                         <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 2. Ilustrasi dari modul pengisi air.</figcaption>
                     </figure>
-                    <!-- FOTO DOKUMENTASI 3: MODULE pick and place (Ganti link src dengan foto mesin) -->
+
                     <figure class="my-8">
                         <img src="images/pick_place.jpg" alt="Module Water Filling" class="w-full rounded-xl shadow-md border border-slate-200 hover:scale-[1.01] transition-transform">
                         <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 3. Ilustrasi pick and place yang digunakan.</figcaption>
@@ -538,12 +734,11 @@
                         <li><strong>Logika Sekuensial:</strong> Menggunakan instruksi SET dan Timer (TON) antar blok memori untuk menciptakan <em>State Machine</em> yang aman dan terhindar dari tabrakan mekanis (crash).</li>
                     </ul>
     
-                    <!-- FOTO DOKUMENTASI 4: HARDWARE (Ganti link src dengan foto flowchart) -->
                     <figure class="my-8">
                         <img src="images/water_device.png" alt="device image" class="w-full rounded-xl shadow-md border border-slate-200 hover:scale-[1.01] transition-transform">
                         <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 4. Fisik Kontroller device yang digunakan.</figcaption>
                     </figure>
-                    <!-- FOTO DOKUMENTASI 5: LOGIC (Ganti link src dengan foto flowchart) -->
+
                     <figure class="my-8">
                         <img src="images/water_logic.jpg" alt="Flowchart" class="w-full rounded-xl shadow-md border border-slate-200 hover:scale-[1.01] transition-transform">
                         <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 5. Simple wiring diagram dan Flowchart program.</figcaption>
@@ -552,15 +747,14 @@
                     <h4 class="font-bold text-2xl text-dark mt-8">Desain HMI & Integrasi IoT (WebUX)</h4>
                     <p>Antarmuka visual dirancang menggunakan WinCC Professional. Layar dibagi menjadi dua sistem pengamanan: <strong>Operator Screen</strong> (untuk user memonitor & order takaran air) dan <strong>Maintenance Screen</strong> (berisi fitur <em>InvertBit</em> untuk kontrol aktuator manual oleh teknisi). Melalui konfigurasi IIS (Internet Information Services) dan jaringan TCP/IP lokal, sistem SCADA ini sukses diluncurkan ke Web Browser, memungkinkan <em>remote monitoring</em> secara <em>real-time</em>.</p>
     
-                    <!-- FOTO DOKUMENTASI 6: TAMPILAN OPERATOR (Ganti link src dengan screenshot layar WebUX) -->
                     <figure class="my-8">
                         <img src="images/water_operator.png" alt="operator screen" class="w-full rounded-xl shadow-md border border-slate-200 hover:scale-[1.01] transition-transform">
                         <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 6. Tampilan Mode Operator HMI WinCC yang diakses melalui Web Browser.</figcaption>
                     </figure>
-                     <!-- FOTO DOKUMENTASI 7: TAMPILAN TEKNISI (Ganti link src dengan screenshot layar WebUX) -->
+
                     <figure class="my-8">
-                        <img src="images/water_teknisi.png" alt="operator screen" class="w-full rounded-xl shadow-md border border-slate-200 hover:scale-[1.01] transition-transform">
-                        <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 7. Tampilan Mode Maintanance HMI WinCC yang diakses melalui Web Browser.</figcaption>
+                        <img src="images/water_teknisi.png" alt="maintenance screen" class="w-full rounded-xl shadow-md border border-slate-200 hover:scale-[1.01] transition-transform">
+                        <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 7. Tampilan Mode Maintenance HMI WinCC yang diakses melalui Web Browser.</figcaption>
                     </figure>
                 `
             },
@@ -569,7 +763,7 @@
                 subtitle: "Purwarupa alat untuk memindahkan dan membalik sebuah beban berat",
                 video: "videos/arm_main.mp4",
                 img: "images/arm_main.jpg",
-                tags: ["PLC S7-1500","Sistem Otomasi", "Color Sensor", "Penuamtic Arm", "HMI Siemens"],
+                tags: ["PLC S7-1500", "Sistem Otomasi", "Color Sensor", "Pneumatic Arm", "HMI Siemens"],
                 desc: `
                     <h4 class="font-bold text-2xl text-dark">Konsep Sistem</h4>
                     <p>Merakit dan memprogram <em>Modular Production System (MPS) Custom Swivel Rotary</em>. Mesin ini bertugas memisahkan benda logam dan non-logam, sekaligus mendeteksi apakah benda tersebut berada dalam posisi normal atau terbalik (invert). Jika terbalik, lengan pneumatik akan otomatis mengambil dan membaliknya.</p>
@@ -581,29 +775,28 @@
                         <li><strong>Sensor Deteksi:</strong> Menggunakan <em>Retro-reflective sensor</em> (membaca pantulan cahaya) untuk mendeteksi perbedaan ketinggian antara benda normal dan benda terbalik, serta <em>Inductive sensor</em> untuk mendeteksi material logam.</li>
                         <li><strong>Monitoring:</strong> Antarmuka HMI Siemens TP700 Comfort untuk memantau status sensor, mengontrol konveyor, dan mode <em>maintenance</em> secara <em>real-time</em>.</li>
                     </ul> 
-                    <!-- FOTO DOKUMENTASI 1: kontrol (Ganti link src dengan foto mesin) -->
+
                     <figure class="my-8">
                         <img src="images/siemens_2.jpg" alt="siemens s71500" class="w-full rounded-xl shadow-md border border-slate-200 hover:scale-[1.01] transition-transform">
-                        <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 1. kontroller Siemens S7-1500</figcaption>
+                        <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 1. Kontroller Siemens S7-1500</figcaption>
                     </figure>  
 
                     <h4 class="font-bold text-2xl text-dark mt-8">Layout MPS Custom Swivel Rotary</h4>
-                    <!-- FOTO DOKUMENTASI 2: layout (Ganti link src dengan foto mesin) -->
                     <figure class="my-8">
                         <img src="images/arm_layout.jpg" alt="Layout Mesin" class="w-full rounded-xl shadow-md border border-slate-200 hover:scale-[1.01] transition-transform">
                         <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 2. Layout MPS Custom Swivel Rotary</figcaption>
                     </figure>  
-                     <ul class="list-disc ml-5 space-y-3">
-                        <li>1)	Multi-pin plug distributor</li>
-                        <li>2)	Swivel Rotary</li>
-                        <li>3)	Gripper</li>
-                        <li>4)	DC Motor Controller</li>
-                        <li>5)	Analog I/O terminal</li>
-                        <li>6)	Digital I/O terminal</li>
-                        <li>7)	Retro-revlective sensor</li>
-                        <li>8)	Conveyor</li>
-                        <li>9)	Stopper</li>
-                        <li>10)	Air Service Unit (ASU)</li>
+                    <ul class="list-disc ml-5 space-y-3">
+                        <li>1) Multi-pin plug distributor</li>
+                        <li>2) Swivel Rotary</li>
+                        <li>3) Gripper</li>
+                        <li>4) DC Motor Controller</li>
+                        <li>5) Analog I/O terminal</li>
+                        <li>6) Digital I/O terminal</li>
+                        <li>7) Retro-reflective sensor</li>
+                        <li>8) Conveyor</li>
+                        <li>9) Stopper</li>
+                        <li>10) Air Service Unit (ASU)</li>
                     </ul> 
 
                     <h4 class="font-bold text-2xl text-dark mt-8">Logika State Machine (4 Kondisi)</h4>
@@ -618,23 +811,20 @@
                     <div class="my-8 rounded-xl overflow-hidden border border-slate-200">
                         <img src="images/arm_flowchart.jpg" alt="Flowchart Logika" class="w-full h-auto">
                     </div>
+
                     <h4 class="font-bold text-2xl text-dark mt-8">Desain HMI (4 Windows)</h4>
-                    <!-- FOTO DOKUMENTASI 4: HMI 1 (Ganti link src dengan foto mesin) -->
                     <figure class="my-8">
                         <img src="images/screen1.png" alt="overview screen" class="w-full rounded-xl shadow-md border border-slate-200 hover:scale-[1.01] transition-transform">
                         <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 4. Overview Screen</figcaption>
                     </figure>  
-                    <!-- FOTO DOKUMENTASI 5: HMI 2 (Ganti link src dengan foto mesin) -->
                     <figure class="my-8">
                         <img src="images/screen2.png" alt="visual screen" class="w-full rounded-xl shadow-md border border-slate-200 hover:scale-[1.01] transition-transform">
                         <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 5. Visual Screen</figcaption>
                     </figure>  
-                    <!-- FOTO DOKUMENTASI 6: HMI 3 (Ganti link src dengan foto mesin) -->
                     <figure class="my-8">
                         <img src="images/screen3.png" alt="control screen" class="w-full rounded-xl shadow-md border border-slate-200 hover:scale-[1.01] transition-transform">
                         <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 6. Control Screen</figcaption>
                     </figure>  
-                    <!-- FOTO DOKUMENTASI 7: HMI 4 (Ganti link src dengan foto mesin) -->
                     <figure class="my-8">
                         <img src="images/screen4.png" alt="analog screen" class="w-full rounded-xl shadow-md border border-slate-200 hover:scale-[1.01] transition-transform">
                         <figcaption class="text-center text-sm text-slate-500 mt-3">Gambar 7. Analog Setting</figcaption>
@@ -657,7 +847,7 @@
                     <h4 class="font-bold text-2xl text-dark mt-8">Logika Sensor</h4>
                     <ul class="list-disc ml-5 space-y-3">
                         <li><strong>Benda Metal:</strong> Ketika benda logam melintas, maka Sensor Fiber dan Sensor Inductive akan sama-sama mendeteksi.</li>
-                        <li><strong>Bright Non-Metal:</strong> Ketika Sensor Fiber terdeteksi mendeteksi pantulan cahaya, tetapi Sensor Inductive tidak mendeteksi (karena bukan logam).</li>
+                        <li><strong>Bright Non-Metal:</strong> Ketika Sensor Fiber mendeteksi pantulan cahaya, tetapi Sensor Inductive tidak mendeteksi (karena bukan logam).</li>
                         <li><strong>Dark Non-Metal:</strong> Ketika Sensor Fiber dan Sensor Inductive sama-sama tidak mendeteksi. Hal ini dicapai dengan men-<em>setting</em> sensitivitas sensor fiber optik agar mengabaikan warna gelap.</li>
                     </ul>
 
@@ -693,7 +883,7 @@
                 tags: ["Factory IO", "State Machine", "Vision Sensor", "Industrial Safety Logic", "Pick and Place"],
                 desc: `
                     <h4 class="font-bold text-2xl text-dark">Konsep Sistem & Proses Assembly</h4>
-                    <p>Merancang simulasi sistem perakitan otomatis (*Pick and Place*) yang menyeleksi dan menggabungkan komponen <i>base</i> dan <i>lid</i> (tutup). Sistem memanfaatkan dua jalur konveyor paralel dan <b>Vision Sensor</b> untuk memastikan warna tutup sesuai dengan <i>base</i>. Jika warna tidak cocok, sistem akan me-<i>reject</i> tutup tersebut dan memanggil part baru secara otomatis hingga kondisi terpenuhi.</p>
+                    <p>Merancang simulasi sistem perakitan otomatis (<em>Pick and Place</em>) yang menyeleksi dan menggabungkan komponen <i>base</i> dan <i>lid</i> (tutup). Sistem memanfaatkan dua jalur konveyor paralel dan <b>Vision Sensor</b> untuk memastikan warna tutup sesuai dengan <i>base</i>. Jika warna tidak cocok, sistem akan me-<i>reject</i> tutup tersebut dan memanggil part baru secara otomatis hingga kondisi terpenuhi.</p>
                     
                     <h4 class="font-bold text-2xl text-dark mt-8">Arsitektur Master Control & Safety (Main Routine)</h4>
                     <img src="images/factory_flow1.png" class="w-full rounded-xl my-4 border border-slate-200" alt="Main Routine Flowchart">
@@ -739,12 +929,12 @@
                             <img src="images/hmi1.png" class="w-full h-48 object-cover rounded-lg border border-slate-200 hover:scale-105 transition duration-300" alt="Temperature Set Point">
                             <p class="text-sm text-center mt-2 font-semibold text-slate-600">Temperature & PID Control Panel</p>
                         </div>
-                         <div>
-                            <img src="images/hmi9.png" class="w-full h-48 object-cover rounded-lg border border-slate-200 hover:scale-105 transition duration-300" alt="Temperature Set Point">
+                        <div>
+                            <img src="images/hmi9.png" class="w-full h-48 object-cover rounded-lg border border-slate-200 hover:scale-105 transition duration-300" alt="Waste Tank Management">
                             <p class="text-sm text-center mt-2 font-semibold text-slate-600">Waste Tank Management</p>
                         </div>
-                         <div>
-                            <img src="images/hmi10.png" class="w-full h-48 object-cover rounded-lg border border-slate-200 hover:scale-105 transition duration-300" alt="Temperature Set Point">
+                        <div>
+                            <img src="images/hmi10.png" class="w-full h-48 object-cover rounded-lg border border-slate-200 hover:scale-105 transition duration-300" alt="Noodles Mass Production">
                             <p class="text-sm text-center mt-2 font-semibold text-slate-600">Noodles Mass Production</p>
                         </div>
                     </div>
@@ -824,10 +1014,10 @@
                 tags: ["ESP32 & MPU6050", "ELRS / CRSF", "CNC Carbon Frame", "Servo Gripper", "Spring Landing Gear"],
                 desc: `
                     <h4 class="font-bold text-2xl text-dark">Ringkasan Proyek (SAFMC 2025)</h4>
-                    <p>Proyek pengembangan wahana udara nirawak <strong>Umar & Sadewa</strong> oleh tim <strong>Cakrawala Skala (CAKSA PENS)</strong> yang berhasil meraih <strong>Juara 2</strong> pada ajang internasional <em>Singapore Amazing Flying Machine Competition (SAFMC) 2025</em>. Inovasi utama terletak pada penggantian <em>remote control</em> konvensional dengan <strong>Wearable Glove Controller</strong> berbasis sensor gerak serta rekayasa mekanisme pengambil muatan (<em>Payload Retrieval</em>) dan roda pendaratan bersuspensi[cite: 7, 8].</p>
+                    <p>Proyek pengembangan wahana udara nirawak <strong>Umar & Sadewa</strong> oleh tim <strong>Cakrawala Skala (CAKSA PENS)</strong> yang berhasil meraih <strong>Juara 2</strong> pada ajang internasional <em>Singapore Amazing Flying Machine Competition (SAFMC) 2025</em>. Inovasi utama terletak pada penggantian <em>remote control</em> konvensional dengan <strong>Wearable Glove Controller</strong> berbasis sensor gerak serta rekayasa mekanisme pengambil muatan (<em>Payload Retrieval</em>) dan roda pendaratan bersuspensi.</p>
 
                     <h4 class="font-bold text-2xl text-dark mt-8">1. Platform Wahana & Rekayasa Struktur (Aerial Platform)</h4>
-                    <p>Wahana dirancang menggunakan konfigurasi <em>DeadCat Frame Quadcopter</em> (473 × 389 × 162 mm, bobot total 1,6 kg) dari material <strong>3K Plain Matte Carbon Fiber</strong> yang difabrikasi presisi menggunakan metode <em>CNC Milling & Router</em>. Perhitungan <em>Center of Gravity (CoG)</em> dan manajemen kabel (<em>harnessing</em>) dioptimalkan untuk menjaga kestabilan manuver saat membawa beban[cite: 9, 10]:</p>
+                    <p>Wahana dirancang menggunakan konfigurasi <em>DeadCat Frame Quadcopter</em> (473 × 389 × 162 mm, bobot total 1,6 kg) dari material <strong>3K Plain Matte Carbon Fiber</strong> yang difabrikasi presisi menggunakan metode <em>CNC Milling & Router</em>. Perhitungan <em>Center of Gravity (CoG)</em> dan manajemen kabel (<em>harnessing</em>) dioptimalkan untuk menjaga kestabilan manuver saat membawa beban:</p>
                     <ul class="list-disc ml-5 space-y-2 mt-3">
                         <li><strong>Sistem Propulsi & Daya:</strong> Menggunakan <em>Flight Controller</em> FlashHobby F722 (60A ESC Stack), motor <em>Emax Eco II 2807 1300KV</em>, baling-baling 7 inci, dan baterai <em>Ovonic LiPo 6S 3300 mAh</em>.</li>
                         <li><strong>Sistem Visual & Telemetri:</strong> Dilengkapi dua kamera FPV (<em>Caddx Ratel 2</em> di depan dan <em>Caddx ANT</em> di bawah) dengan <em>Cam Switcher</em> untuk memudahkan proses <em>pick-and-drop</em>, serta penerima <em>Matek Diversity / Radiomaster R4TD ELRS</em>.</li>
@@ -870,7 +1060,7 @@
             }
         };
 
-        // DATA GALERI PENGALAMAN (Nanti ganti link fotonya dengan URL foto asli Anda)
+        // DATA GALERI PENGALAMAN
         const galleryData = {
             plc_comp: {
                 title: "Dokumentasi Juara Nasional PLC & HMI",
@@ -912,19 +1102,17 @@
         // Fungsi Membuka Modal Proyek
         function openProject(id) {
             const data = projectData[id];
+            if (!data) return;
             
-            // Logika menampilkan Video atau Gambar
             const imgEl = document.getElementById('pm-img');
             const videoEl = document.getElementById('pm-video');
             
             if (data.video) {
-                // Jika data video ADA
                 videoEl.src = data.video;
                 videoEl.classList.remove('hidden');
                 imgEl.classList.add('hidden');
-                videoEl.play(); // Putar otomatis
+                videoEl.play();
             } else {
-                // Jika data video TIDAK ADA, pakai Foto
                 imgEl.src = data.img;
                 imgEl.classList.remove('hidden');
                 videoEl.classList.add('hidden');
@@ -954,7 +1142,6 @@
             const modal = document.getElementById('projectModal');
             modal.classList.add('opacity-0');
             
-            // Matikan video saat modal ditutup agar suaranya tidak bocor ke belakang
             const videoEl = document.getElementById('pm-video');
             videoEl.pause();
             
@@ -967,6 +1154,7 @@
         // Fungsi Membuka Modal Galeri
         function openGallery(id) {
             const data = galleryData[id];
+            if (!data) return;
             
             document.getElementById('gm-title').innerHTML = data.title;
             
@@ -1001,6 +1189,39 @@
                 closeGallery();
             }
         });
-        </script>
+
+        // Fungsi Generate & Download Ringkasan PDF (A4 2 Halaman)
+        function downloadPDF() {
+            const btn = document.getElementById('btn-download-pdf');
+            const btnText = btn.querySelector('span');
+            const originalText = btnText.innerText;
+
+            btnText.innerText = 'Menyiapkan PDF...';
+            btn.disabled = true;
+
+            const element = document.getElementById('pdf-summary-template');
+            element.classList.remove('hidden');
+
+            const opt = {
+                margin:       [10, 10, 10, 10],
+                filename:     'Portfolio_Riza_Zaki_Affifuddin.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, scrollY: 0 },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak:    { mode: ['css', 'legacy'] }
+            };
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                element.classList.add('hidden');
+                btnText.innerText = originalText;
+                btn.disabled = false;
+            }).catch((err) => {
+                console.error('Gagal generate PDF:', err);
+                element.classList.add('hidden');
+                btnText.innerText = originalText;
+                btn.disabled = false;
+            });
+        }
+    </script>
 </body>
 </html>
